@@ -18,6 +18,7 @@ import {
   Clock,
   HelpCircle
 } from 'lucide-react';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 export function AdmissionForm() {
   const [formData, setFormData] = useState({
@@ -139,6 +140,14 @@ export function AdmissionForm() {
         }
         throw new Error(data.message || 'Submission failed.');
       }
+
+      // Track conversion in Meta Pixel (non-PII metadata only)
+      trackMetaEvent('SubmitApplication', {
+        content_name: formData.programme,
+        content_category: formData.syllabusCode,
+        learning_mode: formData.learningMode,
+        ...(formData.source ? { referral_source: formData.source } : {}),
+      });
 
       // Success
       setStatus({

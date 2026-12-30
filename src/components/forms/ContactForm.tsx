@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Send, Loader2, CheckCircle2, AlertCircle, Mail, User, Phone, MessageSquare } from 'lucide-react';
 import { ACADEMY_CONFIG } from '@/lib/academyData';
 import { WhatsAppIcon } from '@/components/common/WhatsAppIcon';
+import { trackMetaEvent } from '@/lib/metaPixel';
 
 export function ContactForm() {
   const [formData, setFormData] = useState({
@@ -37,7 +38,13 @@ export function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      // 2. Open WhatsApp directly with pre-filled formatted message
+      // 2. Track contact form conversion in Meta Pixel (non-PII metadata only)
+      trackMetaEvent('Contact', {
+        content_name: 'Contact Form',
+        method: 'form_to_whatsapp',
+      });
+
+      // 3. Open WhatsApp directly with pre-filled formatted message
       const targetPhone = ACADEMY_CONFIG.whatsappNumber; // 923165733943
       const encodedText = encodeURIComponent(
         `*New Inquiry - hCG Biology Academy*\n\n` +

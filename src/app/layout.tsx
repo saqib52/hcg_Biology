@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/common/Navbar';
 import { Footer } from '@/components/common/Footer';
+import { MetaPixel } from '@/components/analytics/MetaPixel';
 
 export const metadata: Metadata = {
   title: {
@@ -41,6 +42,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className="scroll-smooth">
       <body className="flex flex-col min-h-screen bg-alice-blue-50 text-ink-black-900 antialiased selection:bg-dark-wine-600 selection:text-white">
+        <MetaPixel />
         <Navbar />
         <main className="flex-grow">{children}</main>
         <Footer />
