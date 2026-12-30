@@ -104,22 +104,32 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/courses/igcse-biology" className="text-ink-black-700 hover:text-dark-wine-700 transition-colors">
-                  Cambridge IGCSE & O Level (0610 / 5090)
+                  IGCSE Biology (0610)
+                </Link>
+              </li>
+              <li>
+                <Link href="/courses/o-level-biology" className="text-ink-black-700 hover:text-dark-wine-700 transition-colors">
+                  O Level Biology (5090)
                 </Link>
               </li>
               <li>
                 <Link href="/courses/as-level-biology" className="text-ink-black-700 hover:text-dark-wine-700 transition-colors">
-                  Cambridge AS Level Biology (9700)
+                  AS Level Biology (9700)
                 </Link>
               </li>
               <li>
                 <Link href="/courses/a-level-biology" className="text-ink-black-700 hover:text-dark-wine-700 transition-colors">
-                  Cambridge A Level Biology (9700)
+                  A Level Biology A2 (9700)
+                </Link>
+              </li>
+              <li>
+                <Link href="/courses/edexcel-as-biology" className="text-ink-black-700 hover:text-dark-wine-700 transition-colors">
+                  Edexcel AS &amp; A Level Biology
                 </Link>
               </li>
               <li>
                 <Link href="/courses" className="text-dark-wine-700 hover:underline font-semibold inline-flex items-center gap-1">
-                  View All Programmes <ArrowRight className="w-3.5 h-3.5" />
+                  View All 8 Programmes <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </li>
             </ul>

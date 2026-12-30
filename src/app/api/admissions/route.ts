@@ -8,6 +8,10 @@ function mapWebsiteToGoogleForm(key: string, value: string): string {
   if (!value) return '';
 
   if (key === 'programme') {
+    if (value.includes('Edexcel AS')) return 'Edexcel AS Biology';
+    if (value.includes('Edexcel A Level')) return 'Edexcel A Level Biology';
+    if (value.includes('Past Paper Revision')) return 'Past Paper Revision';
+    if (value.includes('Personalized')) return 'Personalized Biology Tutoring';
     if (value.includes('IGCSE') || value.includes('O Level')) return 'O-Level / IGCSE';
     if (value.includes('Both') || value.includes('Complete')) return 'A-Level (AS + A2)';
     if (value.includes('A Level') || value === 'A2') return 'A2';
@@ -15,6 +19,8 @@ function mapWebsiteToGoogleForm(key: string, value: string): string {
   }
 
   if (key === 'syllabusCode') {
+    if (value.toLowerCase().includes('edexcel')) return 'Edexcel';
+    if (value === 'All Boards' || value === 'Custom Track') return value;
     return 'CAIE'; // Google Form choice for Cambridge
   }
 
@@ -143,12 +149,35 @@ export async function POST(req: NextRequest) {
       errors.city = 'City is required.';
     }
 
-    if (!programme || !['AS Level Biology', 'A Level Biology', 'Both AS & A Level', 'IGCSE / O Level Biology'].includes(programme)) {
+    const allowedProgrammes = [
+      'IGCSE Biology (0610)',
+      'O Level Biology (5090)',
+      'AS Level Biology',
+      'A Level Biology',
+      'Both AS & A Level',
+      'IGCSE / O Level Biology',
+      'Edexcel AS Biology',
+      'Edexcel A Level Biology',
+      'Past Paper Revision',
+      'Personalized Biology Tutoring',
+    ];
+
+    if (!programme || !allowedProgrammes.includes(programme)) {
       errors.programme = 'Please select a valid academic programme.';
     }
 
-    if (!syllabusCode || (syllabusCode !== '9700' && syllabusCode !== '0610 / 5090' && syllabusCode !== '0610' && syllabusCode !== '5090')) {
-      errors.syllabusCode = 'Valid Cambridge syllabus code required (9700 or 0610 / 5090).';
+    const allowedSyllabusCodes = [
+      '9700',
+      '0610 / 5090',
+      '0610',
+      '5090',
+      'Edexcel IAL',
+      'All Boards',
+      'Custom Track',
+    ];
+
+    if (!syllabusCode || !allowedSyllabusCodes.includes(syllabusCode)) {
+      errors.syllabusCode = 'Valid syllabus or track code is required.';
     }
 
     if (!learningMode || !['Live classes', 'Recorded classes', 'Both'].includes(learningMode)) {

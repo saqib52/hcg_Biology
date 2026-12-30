@@ -2,8 +2,10 @@ import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ACADEMY_COURSES } from '@/lib/academyData';
-import { Check, Clock, Calendar, ArrowRight, Award, ShieldAlert, Sparkles, BookOpen, Layers } from 'lucide-react';
+import Image from 'next/image';
+import { ACADEMY_CONFIG, ACADEMY_COURSES } from '@/lib/academyData';
+import { CoursePixelTracker } from '@/components/analytics/CoursePixelTracker';
+import { Check, Clock, Calendar, ArrowRight, Award, ShieldAlert, Sparkles } from 'lucide-react';
 
 interface Props {
   params: {
@@ -25,6 +27,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${course.title} | hCG Biology Academy`,
     description: course.shortDescription,
+    openGraph: {
+      title: `${course.title} | hCG Biology Academy`,
+      description: course.shortDescription,
+      images: [{ url: course.coverImage, width: 1000, height: 1000, alt: course.coverAlt }],
+    },
   };
 }
 
@@ -37,8 +44,15 @@ export default function CourseDetailPage({ params }: Props) {
 
   return (
     <div className="py-16 sm:py-20 bg-[#fafafa]">
+      <CoursePixelTracker
+        courseId={course.id}
+        title={course.title}
+        syllabusCode={course.syllabusCode}
+        pricePkr={course.pricePkr}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-ink-black-700 font-medium mb-8">
           <Link href="/" className="hover:underline">Home</Link>
@@ -50,61 +64,76 @@ export default function CourseDetailPage({ params }: Props) {
 
         {/* Course Header Banner: Deep Blue to #35605A Gradient */}
         <div className="bg-gradient-to-br from-[#0c2340] via-[#153e5c] to-[#35605A] text-white rounded-3xl p-8 sm:p-12 mb-12 shadow-xl border border-blue-400/30">
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="text-xs font-bold text-emerald-300 bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1 rounded-full uppercase tracking-wider">
-              {course.syllabusCode}
-            </span>
-            <span className="text-xs text-ink-black-900 font-bold bg-white px-3.5 py-1 rounded-full shadow-xs">
-              {course.level}
-            </span>
-          </div>
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+            <div className="flex-1">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="text-xs font-bold text-emerald-300 bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1 rounded-full uppercase tracking-wider">
+                  {course.syllabusCode}
+                </span>
+                <span className="text-xs text-ink-black-900 font-bold bg-white px-3.5 py-1 rounded-full shadow-xs">
+                  {course.level}
+                </span>
+              </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white mb-4">
-            {course.title}
-          </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white mb-4">
+                {course.title}
+              </h1>
 
-          <p className="text-base sm:text-lg text-slate-100 max-w-3xl leading-relaxed mb-8">
-            {course.tagline}
-          </p>
+              <p className="text-base sm:text-lg text-slate-100 max-w-3xl leading-relaxed mb-8">
+                {course.tagline}
+              </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/20 text-xs sm:text-sm">
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
-              <Clock className="w-5 h-5 text-emerald-300 flex-shrink-0" />
-              <div>
-                <span className="block text-slate-200 text-[11px] uppercase font-semibold">Mode</span>
-                <span className="font-semibold text-white">{course.teachingMode}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/20 text-xs sm:text-sm">
+                <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <Clock className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                  <div>
+                    <span className="block text-slate-200 text-[11px] uppercase font-semibold">Mode</span>
+                    <span className="font-semibold text-white">{course.teachingMode}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <Calendar className="w-5 h-5 text-blue-200 flex-shrink-0" />
+                  <div>
+                    <span className="block text-slate-200 text-[11px] uppercase font-semibold">Duration</span>
+                    <span className="font-semibold text-white">{course.duration}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
+                  <Award className="w-5 h-5 text-amber-300 flex-shrink-0" />
+                  <div>
+                    <span className="block text-slate-200 text-[11px] uppercase font-semibold">Lead Educator</span>
+                    <span className="font-semibold text-white">Saqib Jawad (MS Zoology)</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
-              <Calendar className="w-5 h-5 text-blue-200 flex-shrink-0" />
-              <div>
-                <span className="block text-slate-200 text-[11px] uppercase font-semibold">Duration</span>
-                <span className="font-semibold text-white">{course.duration}</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15">
-              <Award className="w-5 h-5 text-amber-300 flex-shrink-0" />
-              <div>
-                <span className="block text-slate-200 text-[11px] uppercase font-semibold">Lead Educator</span>
-                <span className="font-semibold text-white">Saqib Jawad (MS Zoology)</span>
-              </div>
+
+            <div className="hidden lg:block relative w-56 h-56 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 flex-shrink-0 bg-[#edf0f4]">
+              <Image
+                src={course.coverImage}
+                alt={course.coverAlt}
+                fill
+                sizes="224px"
+                priority
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
 
         {/* Main Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
+
           {/* Main Column */}
           <div className="lg:col-span-8 space-y-12">
-            
+
             {/* Detailed Description */}
             <div className="bg-white rounded-3xl p-8 sm:p-10 border border-sand-dune-200 shadow-sm space-y-4">
               <span className="text-xs font-bold uppercase tracking-wider text-pine-teal-700 block">
                 Course Description
               </span>
               <h2 className="text-2xl font-bold font-heading text-ink-black-900">
-                Scientific Rigor & Exam Preparation
+                Scientific Rigor &amp; Exam Preparation
               </h2>
               <p className="text-sm sm:text-base text-ink-black-700 leading-relaxed">
                 {course.fullDescription}
@@ -160,7 +189,7 @@ export default function CourseDetailPage({ params }: Props) {
                 Exam Blueprint
               </span>
               <h2 className="text-2xl font-bold font-heading text-ink-black-900">
-                Cambridge Assessment Papers
+                Course Structure &amp; Papers
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -169,19 +198,19 @@ export default function CourseDetailPage({ params }: Props) {
                     key={idx}
                     className="p-5 rounded-2xl bg-gradient-to-br from-pine-teal-50/70 to-white border border-pine-teal-200 space-y-2 shadow-2xs"
                   >
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-pine-teal-800 bg-white px-2.5 py-0.5 rounded-full border border-pine-teal-200">
                         {component.paper}
                       </span>
                       <span className="text-xs font-bold text-dark-wine-800">
-                        Weight: {component.weight}
+                        {component.weight}
                       </span>
                     </div>
                     <h4 className="text-sm font-bold text-ink-black-900 font-heading">
                       {component.title}
                     </h4>
                     <p className="text-xs text-ink-black-700">
-                      Duration: {component.duration}
+                      {component.duration}
                     </p>
                   </div>
                 ))}
@@ -192,7 +221,7 @@ export default function CourseDetailPage({ params }: Props) {
 
           {/* Sidebar Column */}
           <div className="lg:col-span-4 space-y-6">
-            
+
             {/* Enrollment Action Card */}
             <div className="bg-gradient-to-br from-[#0c2340] to-[#35605A] text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-blue-400/30 space-y-6">
               <div>
@@ -208,8 +237,8 @@ export default function CourseDetailPage({ params }: Props) {
               </div>
 
               <div className="p-4 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-center">
-                <span className="text-[11px] uppercase tracking-wider text-slate-200 block">Tuition Investment</span>
-                <span className="text-lg font-black font-heading text-white mt-1 block">
+                <span className="text-[11px] uppercase tracking-wider text-slate-200 block">Tuition Fee</span>
+                <span className="text-2xl font-black font-heading text-white mt-1 block">
                   {course.feePlaceholder}
                 </span>
               </div>
@@ -239,11 +268,11 @@ export default function CourseDetailPage({ params }: Props) {
               </ul>
             </div>
 
-            {/* Cambridge Disclaimer Card */}
+            {/* Independent Provider Disclaimer Card */}
             <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-50/60 to-pine-teal-50/60 border border-sand-dune-200 text-xs text-ink-black-700 flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 text-dark-wine-700 flex-shrink-0 mt-0.5" />
               <span>
-                Independent academic preparation for Cambridge Assessment International Education AS & A Level Biology (9700).
+                {ACADEMY_CONFIG.disclaimer}
               </span>
             </div>
 

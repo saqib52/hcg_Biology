@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   CheckCircle2,
   AlertCircle,
@@ -19,8 +20,24 @@ import {
   HelpCircle
 } from 'lucide-react';
 import { trackMetaEvent } from '@/lib/metaPixel';
+import { ACADEMY_COURSES } from '@/lib/academyData';
+
+const PROGRAMME_OPTIONS: { value: string; label: string; syllabusCode: string; hint: string; courseId?: string }[] = [
+  { value: 'IGCSE Biology (0610)', label: 'IGCSE Biology (0610)', syllabusCode: '0610', hint: 'Cambridge IGCSE 0610', courseId: 'igcse-biology' },
+  { value: 'O Level Biology (5090)', label: 'O Level Biology (5090)', syllabusCode: '5090', hint: 'Cambridge O Level 5090', courseId: 'o-level-biology' },
+  { value: 'AS Level Biology', label: 'Cambridge AS Level Biology (9700)', syllabusCode: '9700', hint: 'Cambridge International 9700', courseId: 'as-biology' },
+  { value: 'A Level Biology', label: 'Cambridge A Level Biology - A2 (9700)', syllabusCode: '9700', hint: 'Cambridge International 9700', courseId: 'a2-biology' },
+  { value: 'Both AS & A Level', label: 'Cambridge AS & A Level Complete (9700)', syllabusCode: '9700', hint: 'Cambridge International 9700' },
+  { value: 'Edexcel AS Biology', label: 'Edexcel AS Biology (IAL)', syllabusCode: 'Edexcel IAL', hint: 'Pearson Edexcel International AS', courseId: 'edexcel-as-biology' },
+  { value: 'Edexcel A Level Biology', label: 'Edexcel A Level Biology (IAL)', syllabusCode: 'Edexcel IAL', hint: 'Pearson Edexcel International A Level', courseId: 'edexcel-a-level-biology' },
+  { value: 'Past Paper Revision', label: 'Past Paper Revision', syllabusCode: 'All Boards', hint: 'Cambridge & Edexcel Exam Prep', courseId: 'past-paper-revision' },
+  { value: 'Personalized Biology Tutoring', label: 'Personalized Biology Tutoring (1-on-1)', syllabusCode: 'Custom Track', hint: 'Individual Custom Schedule', courseId: 'personalized-tutoring' },
+];
+
+const ALLOWED_SYLLABUS_CODES = new Set(PROGRAMME_OPTIONS.map((p) => p.syllabusCode).concat(['0610 / 5090']));
 
 export function AdmissionForm() {
+  const searchParams = useSearchParams();
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -44,6 +61,20 @@ export function AdmissionForm() {
   }>({ type: 'idle', message: '' });
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  // Pre-select programme when arriving from /admissions?course=<course.id>
+  useEffect(() => {
+    const courseParam = searchParams.get('course');
+    if (!courseParam) return;
+    const match = PROGRAMME_OPTIONS.find((p) => p.courseId === courseParam);
+    if (match) {
+      setFormData((prev) => ({
+        ...prev,
+        programme: match.value,
+        syllabusCode: match.syllabusCode,
+      }));
+    }
+  }, [searchParams]);
 
   const validateClientSide = () => {
     const errors: Record<string, string> = {};
@@ -73,8 +104,8 @@ export function AdmissionForm() {
       errors.programme = 'Please select a programme.';
     }
 
-    if (formData.syllabusCode !== '9700' && formData.syllabusCode !== '0610 / 5090' && formData.syllabusCode !== '0610' && formData.syllabusCode !== '5090') {
-      errors.syllabusCode = 'Valid Cambridge syllabus code required (9700 or 0610 / 5090).';
+    if (!ALLOWED_SYLLABUS_CODES.has(formData.syllabusCode)) {
+      errors.syllabusCode = 'Valid syllabus or track code is required.';
     }
 
     if (!formData.learningMode) {
@@ -86,14 +117,11 @@ export function AdmissionForm() {
 
   const handleProgrammeChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const selectedProg = e.target.value;
-    let newSyllabus = '9700';
-    if (selectedProg === 'IGCSE / O Level Biology') {
-      newSyllabus = '0610 / 5090';
-    }
+    const match = PROGRAMME_OPTIONS.find((p) => p.value === selectedProg);
     setFormData((prev) => ({
       ...prev,
       programme: selectedProg,
-      syllabusCode: newSyllabus,
+      syllabusCode: match ? match.syllabusCode : '9700',
     }));
   };
 
@@ -141,11 +169,18 @@ export function AdmissionForm() {
         throw new Error(data.message || 'Submission failed.');
       }
 
-      // Track conversion in Meta Pixel (non-PII metadata only)
+      // Track conversion in Meta Pixel (non-PII metadata + catalog ID matching)
+      const selectedOption = PROGRAMME_OPTIONS.find((p) => p.value === formData.programme);
+      const matchedCourse = selectedOption?.courseId
+        ? ACADEMY_COURSES.find((c) => c.id === selectedOption.courseId)
+        : undefined;
+
       trackMetaEvent('SubmitApplication', {
         content_name: formData.programme,
         content_category: formData.syllabusCode,
         learning_mode: formData.learningMode,
+        ...(matchedCourse ? { content_ids: [matchedCourse.id], content_type: 'product' } : {}),
+        ...(matchedCourse?.pricePkr ? { value: matchedCourse.pricePkr, currency: 'PKR' } : {}),
         ...(formData.source ? { referral_source: formData.source } : {}),
       });
 
@@ -393,17 +428,18 @@ export function AdmissionForm() {
                 onChange={handleProgrammeChange}
                 className="w-full pl-10 pr-4 py-3 rounded-2xl border border-sand-dune-200 text-sm bg-alice-blue-50 text-ink-black-900 focus:outline-none focus:ring-2 focus:ring-[#772222]"
               >
-                <option value="AS Level Biology">Cambridge AS Level Biology (9700)</option>
-                <option value="A Level Biology">Cambridge A Level Biology - A2 (9700)</option>
-                <option value="Both AS & A Level">Cambridge AS & A Level Complete (9700)</option>
-                <option value="IGCSE / O Level Biology">Cambridge IGCSE & O Level Biology (0610 / 5090)</option>
+                {PROGRAMME_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-ink-black-900 mb-2">
-              Cambridge Syllabus Code <span className="text-[#d16161]">*</span>
+              Syllabus / Track Code <span className="text-[#d16161]">*</span>
             </label>
             <input
               type="text"
@@ -413,7 +449,7 @@ export function AdmissionForm() {
               className="w-full px-4 py-3 rounded-2xl border border-sand-dune-200 bg-sand-dune-50 text-sm font-semibold text-ink-black-900 cursor-not-allowed"
             />
             <span className="text-[10px] text-ink-black-700 mt-1 block">
-              {formData.programme === 'IGCSE / O Level Biology' ? 'Cambridge IGCSE 0610 / O Level 5090' : 'Cambridge International 9700'}
+              {PROGRAMME_OPTIONS.find((p) => p.value === formData.programme)?.hint || 'Cambridge International 9700'}
             </span>
           </div>
 

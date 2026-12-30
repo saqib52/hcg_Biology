@@ -2,14 +2,18 @@ export interface Course {
   id: string;
   slug: string;
   title: string;
+  board: 'Cambridge' | 'Edexcel' | 'All Boards';
   syllabusCode: string;
-  level: 'IGCSE / O Level' | 'AS Level' | 'A Level' | 'AS & A Level Complete';
+  level: 'IGCSE' | 'O Level' | 'AS Level' | 'A Level' | 'Exam Prep' | '1-on-1 Tutoring';
   tagline: string;
   shortDescription: string;
   fullDescription: string;
   teachingMode: string;
   duration: string;
+  pricePkr: number | null;
   feePlaceholder: string;
+  coverImage: string;
+  coverAlt: string;
   features: string[];
   learningOutcomes: string[];
   syllabusOverview: {
@@ -26,17 +30,155 @@ export interface Course {
 
 export const ACADEMY_COURSES: Course[] = [
   {
+    id: 'igcse-biology',
+    slug: 'igcse-biology',
+    title: 'IGCSE Biology (0610)',
+    board: 'Cambridge',
+    syllabusCode: 'Cambridge 0610',
+    level: 'IGCSE',
+    tagline: 'Concepts, diagram and practical skills, and exam technique.',
+    shortDescription: 'Concepts, diagram and practical skills, and exam technique.',
+    fullDescription: 'The Cambridge IGCSE Biology (0610) course at hCG Biology Academy is designed to build unshakeable conceptual foundations across cellular biology, human physiology, plant biology, genetics, and ecology. Led by MS Zoology Gold Medalist Saqib Jawad, students learn through visual explanations, real-time diagram sketching, practical analysis, and targeted mark-scheme technique covering Multiple Choice, Extended Theory, and Alternative to Practical papers.',
+    teachingMode: 'Interactive Live Online Classes + Full HD Lecture Archive',
+    duration: 'Academic Year / Focused 6-Month Intensive Track',
+    pricePkr: 15000,
+    feePlaceholder: 'PKR 15,000',
+    coverImage: '/images/courses/igcse-biology.png',
+    coverAlt: 'IGCSE Biology (0610) course cover by hCG Biology Academy',
+    features: [
+      'Complete coverage of the Cambridge IGCSE Biology (0610) syllabus',
+      'High-scoring Paper 2 Multiple Choice deduction and time management strategies',
+      'Step-by-step Paper 4 extended theory coaching using mark-scheme keywords',
+      'Paper 6 Alternative to Practical skills: variables, tables, graphs, and diagrams',
+      'Downloadable illustrated summary notes and topical question booklets',
+      'Weekly diagnostic homework checks and personal feedback'
+    ],
+    learningOutcomes: [
+      'Master core cellular, physiological, genetic, and ecological systems visually',
+      'Apply Cambridge command words accurately (State, Outline, Describe, Explain, Evaluate)',
+      'Execute biology calculations confidently: magnification, percentage change, and ratios',
+      'Plan valid investigations, identify errors, and draw accurate biological diagrams',
+      'Build a strong foundation for a smooth transition into AS & A Level Biology'
+    ],
+    syllabusOverview: [
+      {
+        unit: 'Section 1: Characteristics & Classification of Living Organisms',
+        topics: ['Characteristics of living organisms (MRS GREN)', 'Classification systems', 'Features of kingdoms, vertebrates & arthropods', 'Dichotomous keys']
+      },
+      {
+        unit: 'Section 2: Organisation of the Organism, Cells & Transport',
+        topics: ['Plant and animal cell structure', 'Magnification & specimen size calculations', 'Diffusion, osmosis & active transport']
+      },
+      {
+        unit: 'Section 3: Biological Molecules, Enzymes & Plant Nutrition',
+        topics: ['Carbohydrates, lipids, proteins & DNA structure', 'Food tests', 'Enzyme action, denaturation & kinetics', 'Photosynthesis & leaf structure']
+      },
+      {
+        unit: 'Section 4: Human Physiology (Nutrition, Transport & Gas Exchange)',
+        topics: ['Diet, digestion & absorption', 'Circulatory system, heart & blood vessels', 'Gas exchange & ventilation']
+      },
+      {
+        unit: 'Section 5: Respiration, Excretion, Coordination & Homeostasis',
+        topics: ['Aerobic & anaerobic respiration', 'Kidney function & excretion', 'Nervous system, eye & reflex arcs', 'Hormones & homeostasis']
+      },
+      {
+        unit: 'Section 6: Reproduction, Genetics & Biotechnology',
+        topics: ['Asexual & sexual reproduction', 'Mitosis, meiosis & monohybrid inheritance', 'Genetic modification & biotechnology']
+      },
+      {
+        unit: 'Section 7: Ecology & Human Influences on Ecosystems',
+        topics: ['Energy flow, food chains & food webs', 'Carbon & nitrogen cycles', 'Human impacts, pollution & conservation']
+      }
+    ],
+    assessmentComponents: [
+      { paper: 'Paper 1 / Paper 2', title: 'Multiple Choice (Core / Extended)', weight: '30% of total grade', duration: '45 mins' },
+      { paper: 'Paper 3 / Paper 4', title: 'Theory (Core / Extended Structured)', weight: '50% of total grade', duration: '1 hour 15 mins' },
+      { paper: 'Paper 6', title: 'Alternative to Practical', weight: '20% of total grade', duration: '1 hour' }
+    ]
+  },
+  {
+    id: 'o-level-biology',
+    slug: 'o-level-biology',
+    title: 'O Level Biology (5090)',
+    board: 'Cambridge',
+    syllabusCode: 'Cambridge 5090',
+    level: 'O Level',
+    tagline: 'Topic-wise concept building and past paper practice.',
+    shortDescription: 'Topic-wise concept building and past paper practice.',
+    fullDescription: 'The Cambridge O Level Biology (5090) course delivers structured, topic-wise concept building paired with disciplined past paper practice. Guided by MS Zoology Gold Medalist Saqib Jawad, students move systematically through cell biology, enzymes, human and plant physiology, inheritance, biotechnology, and ecology while mastering examiner expectations across Paper 1 (Multiple Choice), Paper 2 (Theory), and Paper 3/4 (Practical / Alternative to Practical).',
+    teachingMode: 'Interactive Live Online Classes + Full HD Lecture Archive',
+    duration: 'Academic Year / Modular Topic-Wise Track',
+    pricePkr: 15000,
+    feePlaceholder: 'PKR 15,000',
+    coverImage: '/images/courses/o-level-biology.png',
+    coverAlt: 'O Level Biology (5090) course cover by hCG Biology Academy',
+    features: [
+      'Complete topic-wise coverage of the Cambridge O Level (5090) syllabus',
+      'Structured past paper drills with mark-scheme keyword breakdowns',
+      'Clear visual diagrams for anatomy, transport, and physiological cycles',
+      'Practical and Alternative to Practical (ATP) skill-building workshops',
+      'Downloadable revision notes, summary sheets, and topical worksheets',
+      'Regular assessments and targeted feedback on common examiner pitfalls'
+    ],
+    learningOutcomes: [
+      'Understand core biological mechanisms clearly instead of relying on rote memorisation',
+      'Write concise, mark-scheme-aligned responses to structured theory questions',
+      'Handle MCQs accurately with systematic elimination techniques',
+      'Interpret experimental setups, graphs, tables, and biological drawings confidently',
+      'Build examination confidence ahead of final O Level assessments'
+    ],
+    syllabusOverview: [
+      {
+        unit: 'Section 1: Cells, Movement & Biological Molecules',
+        topics: ['Cell structure & specialisation', 'Diffusion, osmosis & active transport', 'Biological molecules & food tests', 'Enzymes & reaction rates']
+      },
+      {
+        unit: 'Section 2: Plant Nutrition & Transport',
+        topics: ['Photosynthesis & limiting factors', 'Leaf structure & mineral ions', 'Xylem, phloem, transpiration & translocation']
+      },
+      {
+        unit: 'Section 3: Human Nutrition, Gas Exchange & Respiration',
+        topics: ['Balanced diet & digestive system', 'Breathing, gas exchange & alveoli', 'Aerobic & anaerobic respiration']
+      },
+      {
+        unit: 'Section 4: Transport in Humans, Disease & Immunity',
+        topics: ['Heart, blood vessels & blood composition', 'Infectious disease & immunity basics']
+      },
+      {
+        unit: 'Section 5: Coordination, Excretion & Homeostasis',
+        topics: ['Nervous system, receptors & hormones', 'Kidney function & excretion', 'Thermoregulation & blood glucose control']
+      },
+      {
+        unit: 'Section 6: Reproduction, Inheritance & Biotechnology',
+        topics: ['Plant & human reproduction', 'Cell division, DNA & Mendelian genetics', 'Microorganisms & genetic modification']
+      },
+      {
+        unit: 'Section 7: Ecology & Ecosystems',
+        topics: ['Food chains, nutrient cycles & ecosystems', 'Human impact, conservation & sustainability']
+      }
+    ],
+    assessmentComponents: [
+      { paper: 'Paper 1', title: 'Multiple Choice', weight: 'Core component', duration: 'Syllabus aligned' },
+      { paper: 'Paper 2', title: 'Structured Theory', weight: 'Core component', duration: 'Syllabus aligned' },
+      { paper: 'Paper 3 / Paper 4', title: 'Practical / Alternative to Practical', weight: 'Core component', duration: 'Syllabus aligned' }
+    ]
+  },
+  {
     id: 'as-biology',
     slug: 'as-level-biology',
-    title: 'Cambridge International AS Level Biology',
+    title: 'AS Level Biology (9700)',
+    board: 'Cambridge',
     syllabusCode: 'Cambridge 9700',
     level: 'AS Level',
-    tagline: 'Build rock-solid cellular, biochemical and physiological foundations.',
-    shortDescription: 'Master foundational Cambridge 9700 topics with deep conceptual explanations, structured visual slides, and rigorous past paper mark-scheme analysis.',
-    fullDescription: 'The Cambridge International AS Level Biology course at hCG Biology Academy is designed to transform theoretical complexity into transparent conceptual understanding. Taught by MS Zoology Gold Medalist Saqib Jawad, the course covers the full AS syllabus (Units 1 to 11), ensuring students understand biological mechanics at the molecular and cellular levels while mastering Paper 1 (Multiple Choice), Paper 2 (AS Structured Questions), and Paper 3 (Advanced Practical Skills / Alternative approaches).',
+    tagline: 'Chapters 1-11 and preparation for Papers 1, 2 and 3.',
+    shortDescription: 'Chapters 1-11 and preparation for Papers 1, 2 and 3.',
+    fullDescription: 'The Cambridge International AS Level Biology course at hCG Biology Academy is designed to transform theoretical complexity into transparent conceptual understanding. Taught by MS Zoology Gold Medalist Saqib Jawad, the course covers the full AS syllabus (Chapters 1 to 11), ensuring students understand biological mechanics at the molecular and cellular levels while mastering Paper 1 (Multiple Choice), Paper 2 (AS Structured Questions), and Paper 3 (Advanced Practical Skills / Alternative approaches).',
     teachingMode: 'Interactive Live Classes + High-Definition Class Recordings',
     duration: 'Academic Year / Structured Modular Track',
-    feePlaceholder: 'Contact for Fee (Monthly / Modular Packages Available)',
+    pricePkr: 20000,
+    feePlaceholder: 'PKR 20,000',
+    coverImage: '/images/courses/as-level-biology.png',
+    coverAlt: 'AS Level Biology (9700) course cover by hCG Biology Academy',
     features: [
       'Comprehensive coverage of Chapters 1–11 (Cell Structure through Immunity)',
       'Topic-wise Cambridge mark-scheme deconstruction',
@@ -107,20 +249,24 @@ export const ACADEMY_COURSES: Course[] = [
   {
     id: 'a2-biology',
     slug: 'a-level-biology',
-    title: 'Cambridge International A Level Biology (A2)',
+    title: 'A Level Biology A2 (9700)',
+    board: 'Cambridge',
     syllabusCode: 'Cambridge 9700',
     level: 'A Level',
-    tagline: 'Higher-level physiological synthesis, molecular genetics and analytical excellence.',
-    shortDescription: 'Tackle advanced Cambridge A2 topics including respiration, photosynthesis, homeostasis, gene technology, and Paper 5 experimental planning and analysis.',
-    fullDescription: 'The full Cambridge International A Level Biology course (A2 Level) elevates students into advanced biological reasoning and data-driven analysis. Led by Saqib Jawad, this programme focuses on intricate biochemical pathways (cellular respiration, photosynthetic light reactions), neurobiology, endocrine regulation, evolutionary genetics, and state-of-the-art gene technologies. The course places rigorous focus on Paper 4 (A Level Structured Questions) and Paper 5 (Planning, Analysis and Evaluation).',
+    tagline: 'Chapters 12-19 and preparation for Papers 4 and 5.',
+    shortDescription: 'Chapters 12-19 and preparation for Papers 4 and 5.',
+    fullDescription: 'The Cambridge International A Level Biology (A2) course elevates students into advanced biological reasoning and data-driven analysis. Led by Saqib Jawad, this programme focuses on intricate biochemical pathways (cellular respiration, photosynthetic light reactions), neurobiology, endocrine regulation, evolutionary genetics, and modern gene technologies. The course places rigorous focus on Paper 4 (A Level Structured Questions) and Paper 5 (Planning, Analysis and Evaluation).',
     teachingMode: 'Interactive Live Classes + High-Definition Class Recordings',
     duration: 'Academic Year / Structured Modular Track',
-    feePlaceholder: 'Contact for Fee (Monthly / Modular Packages Available)',
+    pricePkr: 20000,
+    feePlaceholder: 'PKR 20,000',
+    coverImage: '/images/courses/a-level-biology.png',
+    coverAlt: 'A Level Biology A2 (9700) course cover by hCG Biology Academy',
     features: [
       'In-depth study of Chapters 12–19 (Energy & Respiration through Genetic Technology)',
       'Detailed biochemistry of ATP synthesis, Krebs cycle, Calvin cycle, and chemiosmosis',
       'Mastery of Paper 4 long-answer synthesis and data evaluation questions',
-      'Paper 5 specialized coaching: experimental variables, statistical tests (Chi-squared, t-test, Simpson index)',
+      'Paper 5 specialized coaching: experimental variables and statistical tests',
       'Direct guidance from an MS Zoology Gold Medalist with Olympiad coaching background',
       'Extensive past examination paper review workshops'
     ],
@@ -171,66 +317,207 @@ export const ACADEMY_COURSES: Course[] = [
     ]
   },
   {
-    id: 'igcse-biology',
-    slug: 'igcse-biology',
-    title: 'Cambridge IGCSE & O Level Biology',
-    syllabusCode: 'Cambridge 0610 / 5090',
-    level: 'IGCSE / O Level',
-    tagline: 'Master core biological principles, exam keywords, and secure your foundational A*.',
-    shortDescription: 'Build unshakeable conceptual foundations across cellular biology, human physiology, plant biology, genetics, and ecology for Cambridge IGCSE (0610) and O Level (5090).',
-    fullDescription: 'The Cambridge IGCSE & O Level Biology course at hCG Biology Academy is meticulously engineered to bridge the gap between textbook rote memorisation and genuine scientific mastery. Led by MS Zoology Gold Medalist Saqib Jawad, this programme takes secondary students step-by-step through the entire Cambridge 0610 / 5090 curriculum. Through high-yield visual illustrations, real-time diagram sketching, and intensive Paper 2 (Multiple Choice), Paper 4 (Extended Theory), and Paper 6 (Alternative to Practical) coaching, learners build the clarity and vocabulary needed to achieve top grades and transition seamlessly into AS & A Level Biology.',
-    teachingMode: 'Interactive Live Online Classes + Full HD Lecture Archive',
-    duration: 'Academic Year / Focused 6-Month Intensive Track',
-    feePlaceholder: 'Contact for Fee (Monthly / Modular Packages Available)',
+    id: 'edexcel-as-biology',
+    slug: 'edexcel-as-biology',
+    title: 'Edexcel AS Biology',
+    board: 'Edexcel',
+    syllabusCode: 'Edexcel International AS',
+    level: 'AS Level',
+    tagline: 'Specification-based teaching and assessment preparation.',
+    shortDescription: 'Specification-based teaching and assessment preparation.',
+    fullDescription: 'The Edexcel International AS Biology programme delivers structured, specification-based teaching aligned directly to the Pearson Edexcel International AS Level curriculum. Led by Saqib Jawad, lessons emphasize deep conceptual clarity across biological molecules, cells, transport, membranes, and biodiversity, paired with practical-method analysis, data evaluation, and rigorous exam technique tailored to Edexcel mark schemes.',
+    teachingMode: 'Interactive Live Classes + High-Definition Class Recordings',
+    duration: 'Academic Year / Modular Unit Preparation',
+    pricePkr: 20000,
+    feePlaceholder: 'PKR 20,000',
+    coverImage: '/images/courses/edexcel-as-biology.png',
+    coverAlt: 'Edexcel AS Biology course cover by hCG Biology Academy',
     features: [
-      'Comprehensive coverage of all 21 Cambridge IGCSE chapters (0610 / 0970 / 5090)',
-      'High-scoring Paper 2 Multiple Choice deduction and time management strategies',
-      'Step-by-step Paper 4 extended question answering using official Cambridge mark-scheme keywords',
-      'Paper 6 Alternative to Practical masterclass: experimental design, variables, graphs, and drawings',
-      'Downloadable illustrated lecture summary notes and topical question booklets',
-      'Weekly diagnostic homework checks and personal examiner feedback'
+      'Specification-by-specification coverage of Edexcel International AS Biology units',
+      'Detailed visual explanations of biochemical pathways, membranes, and genetics',
+      'Core practical method reviews, variable control, and data-analysis practice',
+      'Edexcel command-word training and mark-scheme keyword precision',
+      'Downloadable notes, summary slides, and topical past paper drills',
+      'Regular assessments with examiner-focused written feedback'
     ],
     learningOutcomes: [
-      'Master foundational cellular, organ, and ecosystem systems with intuitive visual logic',
-      'Distinguish and accurately apply key Cambridge command words (State, Outline, Describe, Explain, Evaluate)',
-      'Confidently execute scientific calculations: percentage changes, surface area-to-volume ratios, and magnifications',
-      'Excel in experimental design, error identification, table formatting, and accurate biological sketches for Paper 6',
-      'Establish a rock-solid scientific foundation for immediate competitive advantage in Cambridge AS & A Level Biology'
+      'Map every topic cleanly to the Pearson Edexcel International AS specification points',
+      'Analyse core practical investigations, controls, and sources of experimental error',
+      'Tackle extended response and data-handling questions with clear scientific structure',
+      'Apply quantitative biology skills including percentages, rates, and magnification',
+      'Prepare systematically for modular AS unit assessments'
     ],
     syllabusOverview: [
       {
-        unit: 'Section 1: Characteristics & Classification of Living Organisms',
-        topics: ['Characteristics of living organisms (MRS GREN)', 'Concept and use of a classification system', 'Features of organisms (kingdoms, vertebrates, arthropods)', 'Dichotomous keys construction and decoding']
+        unit: 'Unit 1: Molecules, Diet, Transport and Health',
+        topics: ['Carbohydrates, lipids & proteins', 'Cardiovascular system & transport', 'Risk, lifestyle & health analysis']
       },
       {
-        unit: 'Section 2: Organisation of the Organism, Cells & Transport',
-        topics: ['Cell structure and organisation (plant vs animal cells)', 'Size of specimens and magnification calculations', 'Diffusion, Osmosis, and Active Transport mechanisms in living systems']
+        unit: 'Unit 2: Cells, Development, Biodiversity and Conservation',
+        topics: ['Cell structure & microscopy', 'Mitosis, stem cells & differentiation', 'Biodiversity, classification & conservation']
       },
       {
-        unit: 'Section 3: Biological Molecules, Enzymes & Plant Nutrition',
-        topics: ['Carbohydrates, lipids, proteins, and DNA structure', 'Food tests (Benedict, iodine, biuret, ethanol)', 'Enzyme properties, active sites, denaturation and kinetics', 'Photosynthesis, leaf anatomy, and mineral requirements']
-      },
-      {
-        unit: 'Section 4: Human Physiology (Nutrition, Transport & Gas Exchange)',
-        topics: ['Diet, alimentary canal anatomy, mechanical and chemical digestion', 'Human circulatory system, heart structure, blood vessels, and blood components', 'Gas exchange surface in humans, ventilation mechanism, and effects of smoking']
-      },
-      {
-        unit: 'Section 5: Respiration, Excretion, Coordination & Homeostasis',
-        topics: ['Aerobic and anaerobic respiration in humans and yeast', 'Kidney function, urea excretion, and dialysis vs kidney transplants', 'Nervous system, reflex arcs, eye accommodation and pupil reflex', 'Hormones (adrenaline, insulin, glucagon), homeostasis, and thermoregulation']
-      },
-      {
-        unit: 'Section 6: Reproduction, Genetics & Biotechnology',
-        topics: ['Asexual vs sexual reproduction in plants and humans', 'Menstrual cycle, fertilisation, and STI prevention', 'Chromosomes, mitosis, meiosis, and monohybrid inheritance', 'Genetic modification, biotechnology (fermenters, penicillin), and modern genetic engineering']
-      },
-      {
-        unit: 'Section 7: Ecology & Human Influences on Ecosystems',
-        topics: ['Energy flow, food chains, food webs, and pyramids', 'Carbon and nitrogen cycles', 'Population size dynamics and human impacts (pollution, deforestation, climate change, and conservation)']
+        unit: 'Unit 3: Practical Skills in Biology I',
+        topics: ['Experimental design & variables', 'Core practical evaluation & reliability', 'Data presentation & graph analysis']
       }
     ],
     assessmentComponents: [
-      { paper: 'Paper 1 / Paper 2', title: 'Multiple Choice (Core / Extended)', weight: '30% of total grade', duration: '45 mins (40 questions)' },
-      { paper: 'Paper 3 / Paper 4', title: 'Theory (Core / Extended Structured)', weight: '50% of total grade', duration: '1 hour 15 mins' },
-      { paper: 'Paper 6', title: 'Alternative to Practical', weight: '20% of total grade', duration: '1 hour' }
+      { paper: 'Unit 1', title: 'Molecules, Diet, Transport and Health', weight: 'AS Unit', duration: 'Specification aligned' },
+      { paper: 'Unit 2', title: 'Cells, Development, Biodiversity & Conservation', weight: 'AS Unit', duration: 'Specification aligned' },
+      { paper: 'Unit 3', title: 'Practical Skills in Biology I', weight: 'AS Unit', duration: 'Specification aligned' }
+    ]
+  },
+  {
+    id: 'edexcel-a-level-biology',
+    slug: 'edexcel-a-level-biology',
+    title: 'Edexcel A Level Biology',
+    board: 'Edexcel',
+    syllabusCode: 'Edexcel International A Level',
+    level: 'A Level',
+    tagline: 'Comprehensive syllabus and past paper preparation.',
+    shortDescription: 'Comprehensive syllabus and past paper preparation.',
+    fullDescription: 'The Edexcel International A Level Biology programme provides comprehensive syllabus mastery and intensive past paper preparation for upper-level learners. Through clear conceptual breakdowns, statistical reasoning, practical evaluation workshops, and examiner-style question drills, students develop the precision needed to excel across all Pearson Edexcel International A Level Biology units.',
+    teachingMode: 'Interactive Live Classes + High-Definition Class Recordings',
+    duration: 'Academic Year / Modular Unit Preparation',
+    pricePkr: 20000,
+    feePlaceholder: 'PKR 20,000',
+    coverImage: '/images/courses/edexcel-a-level-biology.png',
+    coverAlt: 'Edexcel A Level Biology course cover by hCG Biology Academy',
+    features: [
+      'Comprehensive coverage of advanced Edexcel International A Level units',
+      'Detailed walkthroughs of energy, microbiology, immunity, coordination, and genetics',
+      'Past paper synthesis workshops aligned to official Edexcel mark schemes',
+      'Experimental evaluation, statistical tests, and practical skills preparation',
+      'Downloadable lecture notes, concept maps, and topical question sets',
+      'Timed mock drills with personalized performance feedback'
+    ],
+    learningOutcomes: [
+      'Synthesize complex biochemical and physiological concepts across A2 units',
+      'Evaluate scientific evidence, research conclusions, and experimental design rigorously',
+      'Structure extended-mark answers precisely around Edexcel marking points',
+      'Apply statistical analysis confidently to unfamiliar biological datasets',
+      'Perform reliably under timed examination conditions'
+    ],
+    syllabusOverview: [
+      {
+        unit: 'Unit 4: Energy, Environment, Microbiology and Immunity',
+        topics: ['Photosynthesis & ecology', 'Microbiology & pathogens', 'Immune responses & vaccination']
+      },
+      {
+        unit: 'Unit 5: Respiration, Internal Environment, Coordination and Gene Technology',
+        topics: ['Cellular respiration & muscle physiology', 'Homeostasis, nervous & hormonal control', 'Gene expression & genetic engineering']
+      },
+      {
+        unit: 'Unit 6: Practical Skills in Biology II',
+        topics: ['Investigative planning & hypothesis testing', 'Statistical evaluation & error analysis', 'Drawing valid conclusions from data']
+      }
+    ],
+    assessmentComponents: [
+      { paper: 'Unit 4', title: 'Energy, Environment, Microbiology & Immunity', weight: 'A2 Unit', duration: 'Specification aligned' },
+      { paper: 'Unit 5', title: 'Respiration, Coordination & Gene Technology', weight: 'A2 Unit', duration: 'Specification aligned' },
+      { paper: 'Unit 6', title: 'Practical Skills in Biology II', weight: 'A2 Unit', duration: 'Specification aligned' }
+    ]
+  },
+  {
+    id: 'past-paper-revision',
+    slug: 'past-paper-revision',
+    title: 'Past Paper Revision',
+    board: 'All Boards',
+    syllabusCode: 'IGCSE / O Level / AS / A2',
+    level: 'Exam Prep',
+    tagline: 'Topical past papers, examiner-style questions and exam strategies.',
+    shortDescription: 'Topical past papers, examiner-style questions and exam strategies.',
+    fullDescription: 'The Past Paper Revision programme is a focused, exam-driven course built around topical past papers, examiner-style questions, and proven examination strategies. Ideal for students preparing for mocks or final exam series across Cambridge (0610, 5090, 9700) and Edexcel International Biology, each session decodes mark-scheme keywords, eliminates common errors, and sharpens timing under exam pressure.',
+    teachingMode: 'Live Practice Workshops + Recorded Solution Walkthroughs',
+    duration: 'Intensive Short Course / Pre-Exam Series',
+    pricePkr: null,
+    feePlaceholder: 'Contact for fee',
+    coverImage: '/images/courses/past-paper-revision.png',
+    coverAlt: 'Past Paper Revision course cover by hCG Biology Academy',
+    features: [
+      'High-yield topical past paper drills grouped by challenging syllabus units',
+      'Live mark-scheme deconstruction and examiner-style question walkthroughs',
+      'Command-word decoding to stop losing marks on phrasing and detail',
+      'Review of frequent student mistakes highlighted in examiner reports',
+      'Timed paper strategies for MCQs, structured theory, and practical papers',
+      'Flexible support across Cambridge (0610, 5090, 9700) and Edexcel tracks'
+    ],
+    learningOutcomes: [
+      'Recognize recurring question structures and hidden mark-scheme criteria',
+      'Eliminate vague wording and write crisp, mark-earning biological answers',
+      'Manage exam time effectively across MCQs, structured, and extended questions',
+      'Identify and close weak syllabus areas rapidly before final exams',
+      'Enter the examination hall with practiced exam technique and calm confidence'
+    ],
+    syllabusOverview: [
+      {
+        unit: 'Module 1: Topical Question Mastery',
+        topics: ['High-weightage chapter drills', 'Data-response & graph interpretation', 'Common misconception repair']
+      },
+      {
+        unit: 'Module 2: Mark-Scheme & Command-Word Strategy',
+        topics: ['Describe vs Explain vs Evaluate', 'Exact biological keyword precision', 'Structuring long-mark answers']
+      },
+      {
+        unit: 'Module 3: Full Timed Paper Simulations',
+        topics: ['Paper pacing & MCQ elimination', 'Practical / ATP question practice', 'Post-mock feedback & action plans']
+      }
+    ],
+    assessmentComponents: [
+      { paper: 'MCQ Drills', title: 'Rapid Elimination & Accuracy Sessions', weight: 'Exam Strategy', duration: 'Timed Practice' },
+      { paper: 'Theory & Data', title: 'Structured & Extended Response Coaching', weight: 'Exam Strategy', duration: 'Timed Practice' },
+      { paper: 'Practical / ATP', title: 'Planning, Variables & Evaluation Skills', weight: 'Exam Strategy', duration: 'Timed Practice' }
+    ]
+  },
+  {
+    id: 'personalized-tutoring',
+    slug: 'personalized-biology-tutoring',
+    title: 'Personalized Biology Tutoring',
+    board: 'All Boards',
+    syllabusCode: 'Custom 1-on-1 Track',
+    level: '1-on-1 Tutoring',
+    tagline: 'Targeted support and concept clarification.',
+    shortDescription: 'Targeted support and concept clarification.',
+    fullDescription: 'Personalized Biology Tutoring offers dedicated one-to-one instruction tailored to each student’s pace, syllabus board, and specific learning gaps. Whether you need targeted support to clear difficult concepts, catch up before school mocks, prepare for a retake, or push from a strong grade toward an A*, sessions with Saqib Jawad are customized completely around your academic goals.',
+    teachingMode: '1-on-1 Live Interactive Online Sessions',
+    duration: 'Flexible Customised Schedule',
+    pricePkr: null,
+    feePlaceholder: 'Contact for fee',
+    coverImage: '/images/courses/personalized-biology-tutoring.png',
+    coverAlt: 'Personalized Biology Tutoring course cover by hCG Biology Academy',
+    features: [
+      'Dedicated 1-on-1 live sessions directly with Saqib Jawad',
+      'Diagnostic review to identify exact concept gaps and score leaks',
+      'Custom study plan tailored to Cambridge (0610/5090/9700) or Edexcel goals',
+      'Targeted concept clarification with visual diagrams and worked examples',
+      'Individual homework checks and detailed mark-scheme feedback',
+      'Flexible scheduling to accommodate school commitments and timezones'
+    ],
+    learningOutcomes: [
+      'Resolve confusing biological topics clearly at your own learning pace',
+      'Close syllabus gaps rapidly before mocks, resits, or final assessments',
+      'Receive direct, individualized feedback on written answers and exam habits',
+      'Build independent scientific reasoning and study confidence',
+      'Follow a focused roadmap built around your target examination grade'
+    ],
+    syllabusOverview: [
+      {
+        unit: 'Phase 1: Diagnostic & Custom Study Plan',
+        topics: ['Assessment of strengths & weak units', 'Target exam board & series mapping', 'Weekly milestone roadmap']
+      },
+      {
+        unit: 'Phase 2: Targeted Concept Clarification',
+        topics: ['1-on-1 visual explanations', 'Active recall & Q&A walkthroughs', 'Custom practice assignments']
+      },
+      {
+        unit: 'Phase 3: Exam Readiness & Feedback',
+        topics: ['Marked past paper scripts', 'Timing & command-word coaching', 'Pre-exam revision checkpoints']
+      }
+    ],
+    assessmentComponents: [
+      { paper: 'Diagnostic', title: 'Initial Topic & Skill Mapping', weight: 'Customised', duration: 'Flexible' },
+      { paper: '1-on-1 Coaching', title: 'Live Concept & Exam Technique Sessions', weight: 'Customised', duration: 'Flexible' },
+      { paper: 'Script Review', title: 'Individual Past Paper Marking & Feedback', weight: 'Customised', duration: 'Flexible' }
     ]
   }
 ];
@@ -262,8 +549,8 @@ export const FEE_TIERS = [
     id: 'as-monthly',
     name: 'AS Level Biology Monthly Tuition',
     badge: 'Popular',
-    pricing: 'Contact for Fee',
-    period: 'per month / modular',
+    pricing: 'PKR 20,000',
+    period: 'per course / track',
     description: 'Complete AS syllabus live interactive tuition with full access to recordings and topical past paper coaching.',
     includes: [
       'Interactive live online classes covering Chapters 1–11',
@@ -278,12 +565,12 @@ export const FEE_TIERS = [
     id: 'igcse-monthly',
     name: 'Cambridge IGCSE / O Level Tuition',
     badge: 'Foundational',
-    pricing: 'Contact for Fee',
-    period: 'per month / modular',
-    description: 'Comprehensive Cambridge 0610/5090 tuition designed for secondary learners to master core concepts, Paper 4 theory, and Paper 6 practicals.',
+    pricing: 'PKR 15,000',
+    period: 'per course / track',
+    description: 'Comprehensive Cambridge 0610/5090 tuition designed for secondary learners to master core concepts, theory, and practical skills.',
     includes: [
-      'Interactive live classes covering full 21-chapter IGCSE/O-Level syllabus',
-      'Paper 2, Paper 4 and Paper 6 systematic past paper drills',
+      'Interactive live classes covering full IGCSE / O Level syllabus',
+      'Systematic MCQ, structured theory, and practical past paper drills',
       'Keyword mastery for Cambridge examiner mark schemes',
       'Full lecture recording library with on-demand access',
       'Weekly diagnostic quizzes and error rectification',
@@ -294,8 +581,8 @@ export const FEE_TIERS = [
     id: 'a2-monthly',
     name: 'A Level (A2) Monthly Tuition',
     badge: 'Comprehensive',
-    pricing: 'Contact for Fee',
-    period: 'per month / modular',
+    pricing: 'PKR 20,000',
+    period: 'per course / track',
     description: 'Rigorous A2 syllabus preparation with dedicated Paper 4 synthesis and Paper 5 investigative planning.',
     includes: [
       'Interactive live online classes covering Chapters 12–19',
@@ -304,6 +591,21 @@ export const FEE_TIERS = [
       'Paper 5 experimental design & statistical testing mastery',
       'Regular timed past paper mock evaluations',
       'Personalised feedback on exam technique and command words'
+    ]
+  },
+  {
+    id: 'edexcel-ial',
+    name: 'Edexcel AS / A Level Biology',
+    badge: 'New Track',
+    pricing: 'PKR 20,000',
+    period: 'per level (AS or A Level)',
+    description: 'Specification-based teaching and past paper preparation for Pearson Edexcel International AS and A Level Biology.',
+    includes: [
+      'Specification-aligned live interactive sessions and recordings',
+      'Core practical method reviews and data-analysis practice',
+      'Edexcel command-word training and mark-scheme keyword precision',
+      'Downloadable notes, summary slides, and topical past paper drills',
+      'Regular unit assessments with examiner-focused feedback'
     ]
   },
   {
@@ -339,11 +641,11 @@ export const FEE_TIERS = [
   },
   {
     id: 'one-on-one',
-    name: 'One-to-One Private Mentorship',
+    name: 'Personalized Biology Tutoring (1-on-1)',
     badge: 'Exclusive',
     pricing: 'Contact for Fee',
     period: 'customised schedule',
-    description: 'Personalised individual coaching tailored to the student\'s exact learning pace and examination targets.',
+    description: 'Targeted support and concept clarification tailored to the student\'s exact learning pace and examination targets.',
     includes: [
       '1-on-1 dedicated live sessions with Saqib Jawad',
       'Customised syllabus pacing focusing on weak areas',
@@ -354,16 +656,16 @@ export const FEE_TIERS = [
   },
   {
     id: 'revision-bootcamp',
-    name: 'Pre-Exam Revision Bootcamp',
+    name: 'Past Paper Revision',
     badge: 'Intensive',
     pricing: 'Contact for Fee',
     period: 'intensive short course',
-    description: 'Focused pre-examination crash course targeting high-yield topics, past paper patterns, and common pitfalls.',
+    description: 'Topical past papers, examiner-style questions and exam strategies targeting high-yield topics and common pitfalls.',
     includes: [
       'Rapid high-yield syllabus recap sessions',
-      'Extensive Cambridge past paper walkthroughs (recent series)',
+      'Extensive past paper walkthroughs (recent series)',
       'Examiner report insights & frequent student pitfall warnings',
-      'Mastery of Cambridge command words and marking rubrics',
+      'Mastery of command words and marking rubrics',
       'Full simulated exam paper review sessions'
     ]
   }
@@ -372,7 +674,7 @@ export const FEE_TIERS = [
 export const ACADEMY_CONFIG = {
   name: 'hCG Biology Academy',
   tagline: 'Where Biology Comes to Life',
-  programme: 'Cambridge AS & A Level Biology (9700)',
+  programme: 'Cambridge & Edexcel Biology (0610 / 5090 / 9700 / IAL)',
   email: 'hcgbiology.al@gmail.com', // Configurable placeholder
   phone: '+92 316 5733943', // Configurable placeholder
   whatsappNumber: '923165733943', // Configurable for direct wa.me link
@@ -383,5 +685,5 @@ export const ACADEMY_CONFIG = {
     instagram: '#',
     linkedin: 'https://www.linkedin.com/in/saqib-jawad-ai/'
   },
-  disclaimer: 'hCG Biology Academy is an independent educational provider and is not affiliated with, endorsed by, or sponsored by Cambridge Assessment International Education.'
+  disclaimer: 'hCG Biology Academy is an independent educational provider and is not affiliated with, endorsed by, or sponsored by Cambridge Assessment International Education or Pearson Edexcel.'
 };

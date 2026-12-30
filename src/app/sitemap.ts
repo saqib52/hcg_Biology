@@ -1,15 +1,16 @@
 import { MetadataRoute } from 'next';
+import { ACADEMY_COURSES } from '@/lib/academyData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://hcgbiologyacademy.com';
+  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://hcgbiology.vercel.app').replace(/\/+$/, '');
 
   const routes = [
     '',
     '/about',
     '/teacher',
     '/courses',
-    '/courses/as-level-biology',
-    '/courses/a-level-biology',
+    ...ACADEMY_COURSES.map((course) => `/courses/${course.slug}`),
+    '/resources',
     '/fees',
     '/admissions',
     '/testimonials',

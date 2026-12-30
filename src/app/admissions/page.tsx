@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Metadata } from 'next';
 import { AdmissionForm } from '@/components/forms/AdmissionForm';
 import { Shield, FileCheck } from 'lucide-react';
@@ -32,7 +32,9 @@ export default function AdmissionsPage() {
           
           {/* Main Form Column */}
           <div className="lg:col-span-8">
-            <AdmissionForm />
+            <Suspense fallback={<div className="bg-white rounded-3xl p-10 border border-sand-dune-200 text-sm text-ink-black-700">Loading admission form...</div>}>
+              <AdmissionForm />
+            </Suspense>
           </div>
 
           {/* Sidebar Guidelines */}

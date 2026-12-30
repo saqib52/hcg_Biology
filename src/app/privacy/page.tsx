@@ -69,7 +69,21 @@ export default function PrivacyPage() {
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold font-heading text-ink-black-900">
-                4. Independent Educational Entity Notice
+                4. Cookies, Analytics, and Meta Pixel
+              </h2>
+              <p>
+                Our website uses the <strong>Meta Pixel</strong> (a measurement tool provided by Meta Platforms) to understand website traffic, measure the effectiveness of our informational outreach, and track general actions such as page views, admission or contact form submissions, and WhatsApp inquiry clicks.
+              </p>
+              <ul className="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+                <li>Meta may use cookies or similar technologies to collect standard technical data (such as pages visited, browser/device type, and IP address) in accordance with <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer" className="text-dark-wine-700 underline font-medium">Meta&apos;s Privacy Policy</a>.</li>
+                <li>We do <strong>not</strong> send personal contact details (such as your name, email address, WhatsApp phone number, or message contents) to Meta Pixel. Only non-identifying event metadata (such as selected programme, syllabus code, learning mode, referral source, and button/page context) is shared.</li>
+                <li>You can manage or limit this tracking at any time through your browser&apos;s cookie settings, <a href="https://www.facebook.com/adpreferences/ad_settings" target="_blank" rel="noopener noreferrer" className="text-dark-wine-700 underline font-medium">Meta Ad Preferences</a>, or privacy extensions.</li>
+              </ul>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg font-bold font-heading text-ink-black-900">
+                5. Independent Educational Entity Notice
               </h2>
               <p>
                 {ACADEMY_CONFIG.disclaimer} All references to Cambridge curricula or syllabus specifications are made strictly for curriculum mapping.
@@ -78,7 +92,7 @@ export default function PrivacyPage() {
 
             <section className="space-y-3">
               <h2 className="text-lg font-bold font-heading text-ink-black-900">
-                5. Contact Regarding Privacy
+                6. Contact Regarding Privacy
               </h2>
               <p>
                 If you have questions regarding your data or wish to have your details removed from our inquiry archives, please email us directly at <a href={`mailto:${ACADEMY_CONFIG.email}`} className="text-dark-wine-700 underline font-medium">{ACADEMY_CONFIG.email}</a>.

@@ -15,6 +15,8 @@ export type MetaStandardEvent =
   | 'SubmitApplication'
   | 'Contact';
 
+export type MetaEventParams = Record<string, string | number | boolean | string[]>;
+
 declare global {
   interface Window {
     fbq?: ((...args: unknown[]) => void) & {
@@ -30,7 +32,7 @@ declare global {
 
 export function trackMetaEvent(
   eventName: MetaStandardEvent,
-  params?: Record<string, string | number | boolean>
+  params?: MetaEventParams
 ) {
   if (!IS_VALID_PIXEL_ID || typeof window === 'undefined' || typeof window.fbq !== 'function') {
     return;
