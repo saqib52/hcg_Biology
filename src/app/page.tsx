@@ -1,5 +1,6 @@
 import { Hero } from '@/components/home/Hero';
 import { FeaturedCourses } from '@/components/home/FeaturedCourses';
+import { ResourcesBanner } from '@/components/home/ResourcesBanner';
 import { LearningExperience } from '@/components/home/LearningExperience';
 import { TeacherProfileSection } from '@/components/home/TeacherProfileSection';
 import { FeeSection } from '@/components/home/FeeSection';
@@ -11,6 +12,7 @@ export default function HomePage() {
     <>
       <Hero />
       <FeaturedCourses />
+      <ResourcesBanner />
       <LearningExperience />
       <TeacherProfileSection />
       <FeeSection />

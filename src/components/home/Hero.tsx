@@ -29,7 +29,7 @@ export function Hero() {
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-sand-dune-200 text-pine-teal-700 text-xs sm:text-sm font-semibold tracking-wide shadow-xs">
             <Sparkles className="w-4 h-4 text-dark-wine-600 animate-pulse" />
-            <span>Cambridge IGCSE & O Level (0610 / 5090) • AS & A Level (9700)</span>
+            <span>Cambridge (0610 / 5090 / 9700) • Edexcel AS &amp; A Level</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink-black-900 font-heading">
@@ -43,7 +43,7 @@ export function Hero() {
           </h1>
 
           <p className="text-base sm:text-xl text-ink-black-700 leading-relaxed max-w-2xl mx-auto font-normal">
-            Experience Cambridge IGCSE, O Level, and AS & A Level Biology through simulator virtual labs, and systematic mark-scheme deconstruction.
+            Experience Cambridge and Edexcel Biology through interactive live classes, visual explanations, and systematic mark-scheme deconstruction.
           </p>
 
           {/* Tactile Action Buttons */}
@@ -78,7 +78,7 @@ export function Hero() {
                 <span className="text-xs font-bold uppercase tracking-wider text-pine-teal-700">Verified Educator Leadership</span>
               </div>
               <span className="text-xs font-semibold text-pine-teal-700 bg-pine-teal-50 px-3 py-1 rounded-full border border-pine-teal-200">
-                Cambridge 0610 • 5090 • 9700
+                Cambridge &amp; Edexcel
               </span>
             </div>
 
@@ -143,7 +143,7 @@ export function Hero() {
                   <Dna className="w-5 h-5 text-blue-200" />
                 </div>
                 <span className="text-[11px] font-bold text-emerald-300 bg-white/10 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20">
-                  Complete Cambridge Coverage
+                  Cambridge &amp; Edexcel
                 </span>
               </div>
 
@@ -151,37 +151,47 @@ export function Hero() {
                 Structured Modular Tracks
               </h3>
               <p className="text-xs text-blue-100/90 mt-2 leading-relaxed">
-                Step-by-step deconstruction of cellular organelles, biochemical cycles, gene expression, and ecosystem dynamics.
+                8 focused programmes spanning Cambridge, Pearson Edexcel, Past Paper Revision, and 1-on-1 Tutoring.
               </p>
 
               <div className="mt-4 space-y-2">
                 <div className="p-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between">
                   <div>
-                    <span className="block text-xs font-bold text-white">IGCSE & O Level Biology</span>
-                    <span className="text-[11px] text-blue-200">Sections 1 to 7 • Syllabus 0610 & 5090</span>
+                    <span className="block text-xs font-bold text-white">IGCSE &amp; O Level Biology</span>
+                    <span className="text-[11px] text-blue-200">Cambridge 0610 &amp; 5090</span>
                   </div>
                   <span className="text-[11px] font-bold text-dark-wine-900 bg-white px-2 py-0.5 rounded-lg">
-                    Sections 1–7
+                    2 Tracks
                   </span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between">
                   <div>
-                    <span className="block text-xs font-bold text-white">AS Level Biology</span>
-                    <span className="text-[11px] text-blue-200">Chapters 1 to 11 • Papers 1, 2 & 3</span>
+                    <span className="block text-xs font-bold text-white">AS &amp; A2 Level Biology</span>
+                    <span className="text-[11px] text-blue-200">Cambridge 9700 • Papers 1–5</span>
                   </div>
                   <span className="text-[11px] font-bold text-dark-wine-900 bg-white px-2 py-0.5 rounded-lg">
-                    Units 1–11
+                    Units 1–19
                   </span>
                 </div>
 
                 <div className="p-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between">
                   <div>
-                    <span className="block text-xs font-bold text-white">A2 Level Biology</span>
-                    <span className="text-[11px] text-blue-200">Chapters 12 to 19 • Papers 4 & 5</span>
+                    <span className="block text-xs font-bold text-white">Edexcel AS &amp; A Level Biology</span>
+                    <span className="text-[11px] text-blue-200">International AS &amp; A Level (IAL)</span>
                   </div>
                   <span className="text-[11px] font-bold text-dark-wine-900 bg-white px-2 py-0.5 rounded-lg">
-                    Units 12–19
+                    Units 1–6
+                  </span>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-between">
+                  <div>
+                    <span className="block text-xs font-bold text-white">Revision &amp; 1-on-1 Tutoring</span>
+                    <span className="text-[11px] text-blue-200">Past Paper Drills • Custom Pace</span>
+                  </div>
+                  <span className="text-[11px] font-bold text-dark-wine-900 bg-white px-2 py-0.5 rounded-lg">
+                    All Boards
                   </span>
                 </div>
               </div>
@@ -223,11 +233,15 @@ export function Hero() {
                 Examiner-Focused Preparation
               </h4>
               <p className="text-xs text-ink-black-700 leading-relaxed">
-                Learn what Cambridge examiners award marks for: exact keywords, error margins, and experimental design methodologies.
+                Learn what Cambridge and Edexcel examiners award marks for: exact keywords, error margins, and experimental design methodologies.
               </p>
             </div>
-            <div className="pt-4 border-t border-sand-dune-200 text-[11px] text-dark-wine-800 font-semibold">
-              Topical past papers + simulated mock series.
+            <div className="pt-4 border-t border-sand-dune-200 flex items-center justify-between text-[11px] text-dark-wine-800 font-semibold">
+              <span>Topical &amp; yearly past papers</span>
+              <Link href="/resources" className="text-pine-teal-700 hover:text-dark-wine-800 inline-flex items-center gap-1 font-bold">
+                <span>Browse Past Papers</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
             </div>
           </div>
 
@@ -254,15 +268,18 @@ export function Hero() {
         {/* Infinite Logo Marquee */}
         <div className="pt-10 border-t border-sand-dune-200">
           <p className="text-center text-xs uppercase tracking-wider font-bold text-ink-black-600 mb-6">
-            Aligned with Cambridge Assessment International Education Syllabus Standards
+            Aligned with Cambridge &amp; Pearson Edexcel Syllabus Standards
           </p>
           <div className="relative overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
             <div className="animate-marquee space-x-8 text-xs font-semibold text-ink-black-700 py-2">
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge IGCSE & O Level (0610 / 5090)
+                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge IGCSE &amp; O Level (0610 / 5090)
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge AS & A Level (9700)
+                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge AS &amp; A Level (9700)
+              </span>
+              <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
+                <BookOpen className="w-3.5 h-3.5 text-dark-wine-700" /> Edexcel AS &amp; A Level (IAL)
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
                 <Award className="w-3.5 h-3.5 text-dark-wine-700" /> MS Zoology Gold Medalist Direction
@@ -271,17 +288,17 @@ export function Hero() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> National Biology Talent Contest (NBTC) Trainer
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <FileCheck2 className="w-3.5 h-3.5 text-pine-teal-700" /> Paper 1, 2, 3, 4 & 5 Past Paper Series
-              </span>
-              <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <Dna className="w-3.5 h-3.5 text-dark-wine-700" /> Biochemical & Genetic Pathways
+                <FileCheck2 className="w-3.5 h-3.5 text-pine-teal-700" /> Past Paper Revision &amp; 1-on-1 Tutoring
               </span>
               {/* Duplicate set for seamless continuous marquee */}
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge IGCSE & O Level (0610 / 5090)
+                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge IGCSE &amp; O Level (0610 / 5090)
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge AS & A Level (9700)
+                <Microscope className="w-3.5 h-3.5 text-pine-teal-700" /> Cambridge AS &amp; A Level (9700)
+              </span>
+              <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
+                <BookOpen className="w-3.5 h-3.5 text-dark-wine-700" /> Edexcel AS &amp; A Level (IAL)
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
                 <Award className="w-3.5 h-3.5 text-dark-wine-700" /> MS Zoology Gold Medalist Direction
@@ -290,10 +307,7 @@ export function Hero() {
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> National Biology Talent Contest (NBTC) Trainer
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <FileCheck2 className="w-3.5 h-3.5 text-pine-teal-700" /> Paper 1, 2, 3, 4 & 5 Past Paper Series
-              </span>
-              <span className="px-4 py-2 rounded-xl bg-white border border-sand-dune-200 shadow-2xs flex items-center gap-2">
-                <Dna className="w-3.5 h-3.5 text-dark-wine-700" /> Biochemical & Genetic Pathways
+                <FileCheck2 className="w-3.5 h-3.5 text-pine-teal-700" /> Past Paper Revision &amp; 1-on-1 Tutoring
               </span>
             </div>
           </div>

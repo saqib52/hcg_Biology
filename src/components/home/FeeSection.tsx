@@ -17,22 +17,22 @@ export function FeeSection() {
             Transparent, Flexible Academic Packages
           </h2>
           <p className="mt-3 text-base text-ink-black-700 leading-relaxed">
-            Choose from comprehensive live cohorts, self-paced recording vaults, or one-to-one mentorship. All fees are configurable and finalized upon academic consultation.
+            Clear tuition for Cambridge and Edexcel programmes, with customized options for past paper revision workshops and 1-on-1 tutoring.
           </p>
         </div>
 
-        {/* Fee Grid with Featured #35605A & Bluish Highlight Divs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FEE_TIERS.map((tier, idx) => {
-            const isFeatured = idx === 1; // Live + Recorded Best Value
-            const isTeal = idx === 0;
+        {/* Fee Grid (2 balanced rows of 4 on desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {FEE_TIERS.map((tier) => {
+            const isFeatured = tier.id === 'live-recorded';
+            const isTeal = tier.id === 'as-monthly' || tier.id === 'igcse-monthly';
 
             return (
               <div
                 key={tier.id}
-                className={`flex flex-col rounded-3xl p-8 transition-all duration-300 justify-between ${
+                className={`flex flex-col rounded-3xl p-6 transition-all duration-300 justify-between ${
                   isFeatured
-                    ? 'bg-gradient-to-b from-[#102a45] via-[#1a445f] to-[#35605A] text-white border-2 border-blue-300/40 shadow-xl scale-[1.02]'
+                    ? 'bg-gradient-to-b from-[#102a45] via-[#1a445f] to-[#35605A] text-white border-2 border-blue-300/40 shadow-xl lg:scale-[1.02]'
                     : isTeal
                     ? 'bg-gradient-to-b from-pine-teal-50/60 to-white border border-pine-teal-200 text-ink-black-900 shadow-sm hover:border-[#35605A]'
                     : 'bg-gradient-to-b from-blue-50/60 to-white border border-blue-200 text-ink-black-900 shadow-sm hover:border-dark-wine-700'

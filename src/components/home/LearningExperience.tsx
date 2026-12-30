@@ -33,13 +33,13 @@ export function LearningExperience() {
     {
       icon: FileText,
       title: 'Downloadable Revision Notes',
-      description: 'Succinct, beautifully formatted digital summary notes and diagrammatic cheat-sheets aligned specifically with Cambridge examiner expectations.',
+      description: 'Succinct, beautifully formatted digital summary notes and diagrammatic cheat-sheets aligned with Cambridge & Edexcel examiner expectations.',
       accent: 'teal'
     },
     {
       icon: CheckCircle,
       title: 'Past Paper Discussions',
-      description: 'Class-by-class dissection of actual Cambridge examination questions, uncovering deceptive question stems and examiner trick points.',
+      description: 'Class-by-class dissection of actual Cambridge & Edexcel examination questions, uncovering deceptive question stems and examiner trick points.',
       accent: 'blue'
     },
     {
@@ -74,7 +74,7 @@ export function LearningExperience() {
             The hCG Biology Learning Experience
           </h2>
           <p className="mt-4 text-base text-ink-black-700 leading-relaxed">
-            Our educational framework integrates rigorous conceptual teaching with active diagnostic feedback, engineered to prepare students for Cambridge examination standards.
+            Our educational framework integrates rigorous conceptual teaching with active diagnostic feedback, engineered to prepare students for Cambridge and Edexcel examination standards.
           </p>
         </div>
 

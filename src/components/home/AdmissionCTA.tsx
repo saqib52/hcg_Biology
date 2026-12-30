@@ -29,11 +29,11 @@ export function AdmissionCTA() {
             </div>
 
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-heading tracking-[-0.03em] leading-[1.1] text-white">
-              Start Your Cambridge Biology Learning Journey Today
+              Start Your Biology Learning Journey Today
             </h2>
 
             <p className="text-base sm:text-lg text-slate-100 max-w-2xl leading-relaxed font-normal">
-              Join hCG Biology Academy and master the biological mechanisms, visual diagrams, and examiner mark schemes essential for top Cambridge grades.
+              Join hCG Biology Academy and master the biological mechanisms, visual diagrams, and examiner mark schemes essential for top Cambridge and Edexcel grades.
             </p>
 
             {/* High-Impact Actions */}
@@ -64,7 +64,7 @@ export function AdmissionCTA() {
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Free diagnostic discussion
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Cambridge IGCSE, O Level & A Level aligned
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Cambridge &amp; Edexcel IAL aligned
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Live & recorded flexibility

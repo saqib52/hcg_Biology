@@ -5,8 +5,8 @@ import { FEE_TIERS, ACADEMY_CONFIG } from '@/lib/academyData';
 import { Check, ShieldAlert, ArrowRight, FileText, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Fee Structure | Cambridge Biology Tuition Plans',
-  description: 'View transparent tuition packages, modular tracks, and one-on-one coaching plans for Cambridge AS & A Level Biology at hCG Biology Academy.',
+  title: 'Fee Structure | Cambridge & Edexcel Biology Tuition Plans',
+  description: 'View transparent tuition packages, modular tracks, and one-on-one coaching plans for Cambridge and Edexcel Biology at hCG Biology Academy.',
 };
 
 export default function FeesPage() {
@@ -27,18 +27,18 @@ export default function FeesPage() {
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {FEE_TIERS.map((tier, idx) => {
-            const isFeatured = idx === 1; // Live + Recorded Package
-            const isTeal = idx === 0;
+        {/* Pricing Cards Grid (2 balanced rows of 4 on desktop) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+          {FEE_TIERS.map((tier) => {
+            const isFeatured = tier.id === 'live-recorded';
+            const isTeal = tier.id === 'as-monthly' || tier.id === 'igcse-monthly';
 
             return (
               <div
                 key={tier.id}
-                className={`rounded-3xl p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 ${
                   isFeatured
-                    ? 'bg-gradient-to-b from-[#0c2340] via-[#153e5c] to-[#35605A] text-white border-2 border-blue-400/40 shadow-2xl scale-[1.02]'
+                    ? 'bg-gradient-to-b from-[#0c2340] via-[#153e5c] to-[#35605A] text-white border-2 border-blue-400/40 shadow-2xl lg:scale-[1.02]'
                     : isTeal
                     ? 'bg-gradient-to-b from-pine-teal-50/70 to-white border border-pine-teal-200 text-ink-black-900 shadow-sm hover:border-[#35605A]'
                     : 'bg-gradient-to-b from-blue-50/70 to-white border border-blue-200 text-ink-black-900 shadow-sm hover:border-dark-wine-700'
