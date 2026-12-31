@@ -25,6 +25,7 @@ export function Footer() {
             {/* Social Links */}
             <div className="flex items-center gap-2.5 pt-3">
               <span className="text-xs uppercase text-ink-black-600 tracking-wider font-semibold">Connect:</span>
+              {ACADEMY_CONFIG.socialLinks.youtube !== '#' && (
               <a
                 href={ACADEMY_CONFIG.socialLinks.youtube}
                 target="_blank"
@@ -34,6 +35,8 @@ export function Footer() {
               >
                 <Youtube className="w-4 h-4 text-dark-wine-700 group-hover:text-white transition-colors" />
               </a>
+              )}
+              {ACADEMY_CONFIG.socialLinks.facebook !== '#' && (
               <a
                 href={ACADEMY_CONFIG.socialLinks.facebook}
                 target="_blank"
@@ -43,6 +46,8 @@ export function Footer() {
               >
                 <Facebook className="w-4 h-4 text-dark-wine-700 group-hover:text-white transition-colors" />
               </a>
+              )}
+              {ACADEMY_CONFIG.socialLinks.instagram !== '#' && (
               <a
                 href={ACADEMY_CONFIG.socialLinks.instagram}
                 target="_blank"
@@ -52,6 +57,7 @@ export function Footer() {
               >
                 <Instagram className="w-4 h-4 text-dark-wine-700 group-hover:text-white transition-colors" />
               </a>
+              )}
               <a
                 href={ACADEMY_CONFIG.socialLinks.linkedin}
                 target="_blank"

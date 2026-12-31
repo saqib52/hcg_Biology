@@ -14,6 +14,7 @@ import {
   Clock,
   Users2
 } from 'lucide-react';
+import { ACADEMY_CONFIG } from '@/lib/academyData';
 
 export function Hero() {
   return (
@@ -33,29 +34,31 @@ export function Hero() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.03em] leading-[1.08] text-ink-black-900 font-heading">
-            Understand Biology.{' '}
+            Cambridge A Level Biology.{' '}
             <span className="relative inline-block mt-1 sm:mt-0">
               <span className="relative z-10 bg-gradient-to-r from-dark-wine-800 via-pine-teal-700 to-dark-wine-700 bg-clip-text text-transparent">
-                Master Your Exams.
+                Prepare for May/June 2027.
               </span>
               <span className="absolute -bottom-1 left-0 right-0 h-3 bg-blue-100/80 -rotate-1 rounded-sm -z-0" />
             </span>
           </h1>
 
           <p className="text-base sm:text-xl text-ink-black-700 leading-relaxed max-w-2xl mx-auto font-normal">
-            Experience Cambridge and Edexcel Biology through interactive live classes, visual explanations, and systematic mark-scheme deconstruction.
+            Learn with Saqib Jawad, MS Zoology Gold Medalist. Cambridge and Edexcel Biology through interactive live classes, visual explanations, and systematic mark-scheme deconstruction.
           </p>
 
           {/* Tactile Action Buttons */}
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="/admissions"
+            <a
+              href={`https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent('Hello hCG Biology Academy, I would like to book a free demo class.')}`}
+              target="_blank"
+              rel="noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-dark-wine-800 to-dark-wine-700 hover:from-dark-wine-900 hover:to-dark-wine-800 btn-tactile shadow-md"
             >
               <Sparkles className="w-4 h-4 text-emerald-300" />
-              <span>Apply for Admission</span>
+              <span>Book a Free Demo Class</span>
               <ArrowRight className="w-4 h-4 text-white" />
-            </Link>
+            </a>
 
             <Link
               href="/courses"
